@@ -1,7 +1,7 @@
 let myLeads = []
 const inputEl = document.getElementById("input-el")
 const inputBtn = document.getElementById("input-btn")
-const ulEl = document.getElementById("ul-el")
+const leadsContainer = document.getElementById("leads-container")
 const deleteBtn = document.getElementById("delete-btn")
 const leadsFromLocalStorage = JSON.parse( localStorage.getItem("myLeads") )
 const tabBtn = document.getElementById("tab-btn")
@@ -20,17 +20,19 @@ tabBtn.addEventListener("click", function(){
 })
 
 function render(leads) {
-    let listItems = ""
+    let cards = "";
+    const colorCount = 7;
     for (let i = 0; i < leads.length; i++) {
-        listItems += `
-            <li>
+        const colorClass = `card-bg-${(i % colorCount) + 1}`;
+        cards += `
+            <div class="url-card ${colorClass}">
                 <a target='_blank' href='${leads[i]}'>
                     ${leads[i]}
                 </a>
-            </li>
-        `
+            </div>
+        `;
     }
-    ulEl.innerHTML = listItems
+    leadsContainer.innerHTML = cards;
 }
 
 deleteBtn.addEventListener("dblclick", function() {
